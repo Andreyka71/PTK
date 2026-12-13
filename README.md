@@ -23,3 +23,22 @@
 Запустите проект одной командой:
    ```bash
    docker compose up --build -d
+```
+
+## Доступные сервисы:
+
+Swagger UI (API): http://localhost:8000/docs
+Streamlit (UI): http://localhost:8501
+
+## Демонстрация работы
+После запуска контейнера предоставляется возможность перейти по http://localhost:8501
+, чтобы используя понятный интерфейс создать новый план и посмотреть остальные.
+
+<img width="3280" height="728" alt="image" src="https://github.com/user-attachments/assets/411e4179-8bb6-4924-9c13-c6e260d2702a" />
+<img width="3287" height="378" alt="image" src="https://github.com/user-attachments/assets/b8269cc7-c0ac-475f-8af4-5ff8cf3df5b3" />
+
+Посмотреть доступные эндпоинты по http://localhost:8000/docs.
+
+<img width="1981" height="1181" alt="image" src="https://github.com/user-attachments/assets/604a230f-f431-4ff6-b629-a7f672afffbc" />
+
+Файл SLPK_API.postman_collection.json можно импортировать для тестирования всех эндпоинтов. В коллекции есть примеры как успешных запросов, так и запросов с ошибками (например, превышение лимита, который отслеживает бизнес логика).
