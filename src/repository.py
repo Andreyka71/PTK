@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 from src.config import DATABASE_URL
 
 engine = create_engine(DATABASE_URL)
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine, expire_on_commit=False)
 Base = declarative_base()
 
 @contextmanager
@@ -41,7 +41,6 @@ class Plan(Base):
     planned_volume_tons = Column(Float)
     status = Column(String, default="draft")
 
-# --- ОПЕРАЦИИ ---
 def get_all_workshops(tx):
     return tx.query(Workshop).all()
 
@@ -67,15 +66,12 @@ def save_plans(tx, plans_data: list):
     return db_plans
 
 def get_plan_by_id(tx, plan_id: int):
-    # Ищет план по его ID
     return tx.query(Plan).filter(Plan.id == plan_id).first()
 
 def update_plan(tx, db_plan, update_data: dict):
-    # Перебирает переданные поля и обновляет их в объекте базы данных
     for key, value in update_data.items():
         setattr(db_plan, key, value)
     return db_plan
 
 def delete_plan(tx, db_plan):
-    # Помечает объект на удаление из БД
     tx.delete(db_plan)

@@ -3,14 +3,14 @@ import requests
 import pandas as pd
 from src.config import API_URL
 
-st.set_page_config(page_title="ОКПП АО СЛПК", layout="wide")
+st.set_page_config(page_title="ОККП АО СЛПК", layout="wide")
 st.title("Формирование объёмно-календарного плана")
 
 try:
     workshops = requests.get(f"{API_URL}/workshops").json()
     products = requests.get(f"{API_URL}/products").json()
 except Exception as e:
-    st.error(f"Ошибка подключения к API. Запущен ли бэкенд? Детали: {e}")
+    st.error(f"Ошибка подключения к API: {e}")
     st.stop()
 
 tab1, tab2 = st.tabs(["Текущие планы", "Создать план"])

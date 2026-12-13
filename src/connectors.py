@@ -4,11 +4,11 @@ from src import schemas, services
 
 router = APIRouter()
 
-@router.get("/workshops")
+@router.get("/workshops", response_model=List[schemas.WorkshopResponse])
 def get_workshops():
     return services.get_workshops()
 
-@router.get("/products")
+@router.get("/products", response_model=List[schemas.ProductResponse])
 def get_products():
     return services.get_products()
 

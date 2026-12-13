@@ -3,11 +3,13 @@ from src import schemas, repository
 
 def get_workshops():
     with repository.transaction() as tx:
-        return repository.get_all_workshops(tx)
+        workshops = repository.get_all_workshops(tx)
+        return [schemas.WorkshopResponse.model_validate(w) for w in workshops]
 
 def get_products():
     with repository.transaction() as tx:
-        return repository.get_all_products(tx)
+        products = repository.get_all_products(tx)
+        return [schemas.ProductResponse.model_validate(p) for p in products]
 
 def get_plans():
     with repository.transaction() as tx:

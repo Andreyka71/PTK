@@ -19,5 +19,19 @@ class PlanResponse(PlanCreate):
         from_attributes = True
 
 class PlanUpdate(BaseModel):
-    planned_volume_tons: Optional[float] = Field(None, gt=0, description="Новый объем, если нужно изменить")
+    planned_volume_tons: Optional[float] = Field(None, gt=0, description="Новый объем")
     status: Optional[str] = Field(None, description="Новый статус (draft, approved, rejected)")
+
+class WorkshopResponse(BaseModel):
+    id: int
+    name: str
+    max_capacity_tons: float
+    class Config:
+        from_attributes = True
+
+class ProductResponse(BaseModel):
+    id: int
+    name: str
+    type: str
+    class Config:
+        from_attributes = True
