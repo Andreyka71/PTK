@@ -28,6 +28,6 @@ def get_plan(plan_id: int):
 def update_plan(plan_id: int, update_data: schemas.PlanUpdate):
     return services.update_plan_service(plan_id, update_data)
 
-@router.delete("/plans/{plan_id}", status_code=200)
+@router.delete("/plans/{plan_id}", response_model=schemas.MessageResponse, status_code=200)
 def delete_plan(plan_id: int):
     return services.delete_plan_service(plan_id)

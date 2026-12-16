@@ -35,3 +35,6 @@ class ProductResponse(BaseModel):
     type: str
     class Config:
         from_attributes = True
+
+class MessageResponse(BaseModel):
+    message: str
